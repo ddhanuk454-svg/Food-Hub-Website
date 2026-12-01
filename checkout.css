@@ -1,0 +1,168 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+.dfc-checkout-container {
+    width: min(90%, 850px);
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.dfc-checkout-container h1 {
+    color: #ff7200;
+    font-size: 36px;
+}
+
+.dfc-subtitle {
+    margin: 8px 0 25px;
+    color: #666;
+}
+
+.dfc-checkout-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.dfc-section {
+    margin-bottom: 30px;
+}
+
+.dfc-section h2 {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+.dfc-back-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 6px;
+    background: #888787;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dfc-back-btn:hover {
+    background: #3b3a39;
+    transform: translateX(3px);
+}
+
+.dfc-section input[type="text"],
+.dfc-section textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.dfc-section textarea {
+    height: 100px;
+    resize: none;
+}
+
+.dfc-payment-option {
+    display: block;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dfc-payment-option input {
+    margin-right: 10px;
+}
+
+.dfc-total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.dfc-total strong {
+    color: #ff7200;
+}
+
+.dfc-place-order {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background: #ff7200;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dfc-place-order:hover {
+    background: #e86400;
+}
+
+@media (max-width: 600px) {
+    .dfc-checkout-container {
+        width: calc(100% - 28px);
+        margin: 24px auto;
+    }
+
+    .dfc-checkout-container h1 {
+        font-size: 30px;
+    }
+
+    .dfc-checkout-box {
+        padding: 18px;
+        border-radius: 8px;
+    }
+
+    .dfc-section {
+        margin-bottom: 22px;
+    }
+
+    .dfc-section h2 {
+        font-size: 18px;
+    }
+
+    .dfc-section input[type="text"],
+    .dfc-section textarea {
+        font-size: 16px;
+    }
+
+    .dfc-total {
+        gap: 12px;
+        font-size: 17px;
+    }
+
+    .dfc-place-order,
+    .dfc-back-btn {
+        min-height: 48px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .dfc-checkout-box {
+        padding: 14px;
+    }
+
+    .dfc-total {
+        font-size: 15px;
+    }
+}

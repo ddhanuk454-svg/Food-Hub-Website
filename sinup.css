@@ -1,0 +1,455 @@
+/* =========================================
+   DRAZO FOOD HOUSE
+   SIGNUP CARD
+   UNIQUE CLASSES
+========================================= */
+.dls-box-sinup{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 409px;
+    margin: 50px auto 0;
+    padding: 0 12px;
+}
+.dfs-signup-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 385px;
+
+    padding: 14px 16px 17px;
+
+    border: 1px solid #292d30;
+    border-radius: 13px;
+
+    background: #0c0f10;
+
+    color: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.dfs-signup-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+
+.dfs-account-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff6800;
+
+    color: #111111;
+
+    font-size: 30px;
+}
+
+
+.dfs-signup-heading h2 {
+    margin: 0 0 4px;
+
+    color: #ffffff;
+
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+.dfs-signup-heading h2 span {
+    color: #ff6800;
+}
+
+
+.dfs-signup-heading p {
+    margin: 0;
+
+    color: #a7a7a7;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.dfs-signup-form {
+    width: 100%;
+}
+
+
+/* =========================================
+   INPUT FIELD
+========================================= */
+
+.dfs-signup-field {
+    position: relative;
+
+    width: 100%;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    padding-top: 10px;
+    margin-bottom: 9px;
+
+    border: 1px solid #414548;
+    border-radius: 6px;
+
+    background: #3c3c3c;
+
+    transition: 0.3s;
+}
+
+
+.dfs-signup-field:focus-within {
+    border-color: #ff6800;
+}
+
+
+.dfs-field-symbol {
+    width: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #dddddd;
+
+    font-size: 15px;
+}
+
+
+.dfs-signup-field input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    padding: 0 4px;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+
+.dfs-signup-field input::placeholder {
+    color: #999999;
+}
+
+
+.dfs-signup-field b {
+    margin-right: 8px;
+
+    color: #e7e2e1;
+
+    font-size: 11px;
+}
+
+
+.dfs-eye-symbol {
+    padding: 0 9px 0 3px;
+
+    color: #8f8e8e;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TERMS & CONDITIONS
+========================================= */
+
+.dfs-terms-row {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin: 9px 0 10px;
+
+    color: #bcbcbc;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    cursor: pointer;
+}
+
+
+.dfs-terms-row input {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    accent-color: #ff6800;
+
+    cursor: pointer;
+}
+
+
+.dfs-terms-row a {
+    color: #ff6800;
+
+    text-decoration: none;
+}
+
+
+.dfs-terms-row a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   SIGNUP BUTTON
+========================================= */
+
+.dfs-signup-button {
+    width: 100%;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #ff6800;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.dfs-signup-button span {
+    font-size: 14px;
+}
+
+
+.dfs-signup-button strong {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+
+.dfs-signup-button:hover {
+    background: #ff791c;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.dfs-signup-divider {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 15px 0;
+}
+
+
+.dfs-signup-divider span {
+    flex: 1;
+
+    height: 1px;
+
+    background: #3d4143;
+}
+
+
+.dfs-signup-divider p {
+    margin: 0;
+
+    color: #aaaaaa;
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   GOOGLE BUTTON
+========================================= */
+
+.dfs-google-button {
+    width: 100%;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid #414548;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: #eeeeee;
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.dfs-google-button:hover {
+    background: #17191a;
+
+    border-color: #ff6800;
+}
+
+
+.dfs-google-mark {
+    color: #4285f4;
+
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   LOGIN TEXT
+========================================= */
+
+.dfs-login-text {
+    margin: 14px 0 0;
+
+    text-align: center;
+
+    color: #a0a0a0;
+
+    font-size: 13px;
+}
+
+
+.dfs-login-text a {
+    margin-left: 4px;
+
+    color: #ff6800;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.dfs-login-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+
+    .dfs-signup-card {
+        max-width: 100%;
+
+        padding: 18px 15px;
+
+        border-radius: 11px;
+    }
+
+
+    .dfs-signup-heading h2 {
+        font-size: 23px;
+    }
+
+
+    .dfs-signup-heading p {
+        font-size: 9px;
+    }
+
+
+    .dfs-signup-field {
+        height: 37px;
+    }
+
+
+    .dfs-signup-button {
+        height: 40px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 350px) {
+
+    .dfs-signup-card {
+        padding: 16px 12px;
+    }
+
+
+    .dfs-account-icon {
+        width: 38px;
+        height: 38px;
+
+        font-size: 22px;
+    }
+
+
+    .dfs-signup-heading h2 {
+        font-size: 21px;
+    }
+
+
+    .dfs-signup-heading p {
+        font-size: 8px;
+    }
+
+
+    .dfs-terms-row {
+        align-items: flex-start;
+
+        font-size: 7px;
+    }
+}

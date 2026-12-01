@@ -1,0 +1,5781 @@
+/* =====================================================
+   BASIC RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f6f8;
+    color: #20252a;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.dh-main-header {
+    width: 100%;
+    background: #171b1f;
+    position: fixed;
+    z-index: 1000;
+}
+
+.dh-navigation {
+    width: 92%;
+    max-width: 1350px;
+
+    min-height: 72px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+}
+
+
+
+/* Logo */
+
+.dh-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    color: white;
+}
+
+.dh-logo-symbol {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff7200;
+
+    font-size: 22px;
+}
+
+.dh-logo-text strong {
+    display: block;
+
+    color: white;
+
+    font-size: 21px;
+
+    letter-spacing: 1px;
+}
+
+.dh-logo-text small {
+    display: block;
+
+    color: #c6c6c6;
+
+    font-size: 10px;
+}
+
+
+/* Navigation Menu */
+
+.dh-menu-list {
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+    gap: 28px;
+
+    list-style: none;
+
+    flex-shrink: 0;
+}
+
+.dh-menu-list a {
+    position: relative;
+
+    padding: 27px 0;
+
+    color: #eeeeee;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dh-menu-list a:hover,
+.dh-menu-list a.dh-menu-active {
+    color: #ff7200;
+}
+
+.dh-menu-list a.dh-menu-active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: #ff7200;
+}
+
+
+
+/* =====================================================
+   FULL SEARCH BAR
+===================================================== */
+
+.dh-search-box {
+    height: 43px;
+    
+    flex: 1;
+
+    min-width: 250px;
+
+    max-width: 520px;
+
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: rgb(220, 218, 218);
+
+    border: 1px solid #ddd;
+}
+
+.dh-search-box input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 16px;
+
+    border: none;
+    outline: none;
+
+    background: white;
+
+    color: #333;
+
+    font-size: 14px;
+}
+
+.dh-search-box input::placeholder {
+    color: #888;
+}
+
+.dh-search-box button {
+    width: 52px;
+    height: 100%;
+
+    border: none;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.dh-search-box button:hover {
+    background: #df5e00;
+}
+
+.dh-location-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Hide checkbox */
+#dh-location-toggle {
+    display: none;
+}
+
+/* Location Button */
+.dh-location-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cec9c9;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 12px;
+}
+.dh-location-btn:hover {
+    color: #ff7200;
+}
+
+.dh-location-btn .fa-location-dot {
+    color: #ff7200;
+    font-size: 22px;
+}
+
+.dh-location-btn .fa-chevron-down {
+    font-size: 12px;
+    margin-left: 3px;
+}
+
+/* Dropdown Hidden */
+.dh-location-dropdown {
+    display: none;
+    position: absolute;
+    top: 58px;
+    right: 0;
+    width: 500px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+    padding: 25px;
+    z-index: 9999;
+}
+
+/* Dropdown Arrow */
+.dh-location-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 95px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+/* Show dropdown after click */
+#dh-location-toggle:checked ~ .dh-location-dropdown {
+    display: block;
+}
+
+
+/* Heading */
+.dh-location-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.dh-location-heading > i {
+    color: #ff7200;
+    font-size: 28px;
+}
+
+.dh-location-heading h3 {
+    margin: 0;
+    color: #222222;
+    font-size: 21px;
+}
+
+.dh-location-heading p {
+    margin: 6px 0 0;
+    color: #777777;
+    font-size: 15px;
+}
+
+/* Search */
+.dh-location-search {
+    height: 58px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    margin-bottom: 22px;
+}
+
+.dh-location-search i {
+    color: #777777;
+    font-size: 18px;
+    margin-right: 13px;
+}
+
+.dh-location-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 17px;
+}
+
+/* Popular */
+.dh-popular-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #222222;
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.dh-popular-title i {
+    color: #ff7200;
+}
+
+/* Location List */
+.dh-location-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 15px;
+    border-radius: 10px;
+    color: #333333;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.dh-location-item:hover {
+    background: #fff3e8;
+}
+
+.dh-location-item > i:first-child {
+    color: #9aa1a8;
+}
+
+.dh-location-item.active {
+    background: #fff0e3;
+}
+
+.dh-location-item.active > i:first-child {
+    color: #ff7200;
+}
+
+.dh-location-item .fa-check {
+    margin-left: auto;
+    color: #ff7200;
+}
+
+/* Current Location */
+.dh-current-location {
+    border-top: 1px solid #eeeeee;
+    margin: 15px -25px -25px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #444444;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dh-current-location i {
+    color: #ff7200;
+    font-size: 20px;
+}
+
+/* =====================================================
+   HEADER ICONS
+===================================================== */
+
+.dh-header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+}
+
+.dh-action-icon,
+.dh-action-cart {
+    position: relative;
+
+    color: rgb(227, 224, 224);
+
+    font-size: 21px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    transition: 0.3s;
+}
+
+.dh-action-icon:hover,
+.dh-action-cart:hover {
+    color: #ff7200;
+}
+
+.dh-action-cart span {
+    position: absolute;
+
+    top: -9px;
+    right: -9px;
+
+    width: 17px;
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 9px;
+}
+
+
+
+/* Mobile menu */
+
+.dh-mobile-menu {
+    display: none;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.dh-hero-section {
+    width: 92%;
+    max-width: 1350px;
+    padding-top: 90px;
+    min-height: 510px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+
+
+/* Hero content */
+
+.dh-hero-content {
+    width: 50%;
+
+    padding: 70px 0;
+}
+
+.dh-hero-small-text {
+    margin-bottom: 18px;
+
+    color: #ff7200;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.dh-hero-content h1 {
+    margin-bottom: 20px;
+
+    color: #20252a;
+
+    font-size: 54px;
+
+    line-height: 1.08;
+}
+
+.dh-hero-content h1 span {
+    color: #ff7200;
+}
+
+.dh-hero-description {
+    max-width: 520px;
+
+    margin-bottom: 28px;
+
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+
+/* Hero Buttons */
+
+.dh-hero-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.dh-order-button,
+.dh-view-button {
+    padding: 13px 25px;
+
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.dh-order-button {
+    background: #ff7200;
+
+    color: white;
+}
+
+.dh-order-button:hover {
+    background: #df5e00;
+
+    transform: translateY(-2px);
+}
+
+.dh-order-button span {
+    margin-left: 8px;
+}
+
+.dh-view-button {
+    border: 1px solid #999;
+
+    background: white;
+
+    color: #30353a;
+}
+
+.dh-view-button:hover {
+    border-color: #ff7200;
+
+    color: #ff7200;
+}
+
+
+
+/* =====================================================
+   HERO IMAGE
+===================================================== */
+
+.dh-hero-visual {
+    width: 48%;
+    height: 470px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dh-food-circle {
+    width: 400px;
+    height: 400px;
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: #e4e5e7;
+}
+
+.dh-hero-visual img {
+    width: 440px;
+    max-width: 100%;
+    border-radius: 20px;
+    position: relative;
+    background: #aeb2b8;
+    z-index: 2;
+    object-fit: contain;
+}
+
+.dh-taste-label {
+    position: absolute;
+
+    top: 75px;
+    right: 20px;
+
+    z-index: 3;
+
+    transform: rotate(-10deg);
+
+    text-align: center;
+
+    color: #333;
+}
+
+.dh-taste-label span,
+.dh-taste-label strong {
+    display: block;
+}
+
+.dh-taste-label strong {
+    color: #ff7200;
+
+    font-size: 20px;
+}
+
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.dh-feature-area {
+    width: 92%;
+    max-width: 1350px;
+
+    margin: 0 auto 55px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.dh-feature-item {
+    min-height: 95px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px 25px;
+
+    border-right: 1px solid #eeeeee;
+}
+
+.dh-feature-item:last-child {
+    border-right: none;
+}
+
+.dh-feature-icon {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff0e5;
+
+    font-size: 20px;
+}
+
+.dh-feature-item h3 {
+    margin-bottom: 5px;
+
+    font-size: 14px;
+}
+
+.dh-feature-item p {
+    color: #888;
+
+    font-size: 11px;
+}
+
+
+
+/* =====================================================
+   POPULAR FOOD
+===================================================== */
+
+.dh-popular-section {
+    width: 92%;
+    max-width: 1350px;
+
+    margin: 0 auto 75px;
+}
+
+.dh-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.dh-section-heading p {
+    margin-bottom: 5px;
+
+    color: #ff7200;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dh-section-heading h2 {
+    margin-bottom: 4px;
+
+    font-size: 30px;
+}
+
+.dh-section-heading span {
+    color: #888;
+
+    font-size: 13px;
+}
+
+.dh-section-heading > a {
+    color: #ff7200;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+
+/* Food Grid */
+
+.dh-food-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.dh-food-card {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.dh-food-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Food image */
+
+.dh-food-image {
+    width: 100%;
+    height: 180px;
+
+    overflow: hidden;
+
+    background: #eeeeee;
+}
+
+.dh-food-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.4s;
+}
+
+.dh-food-card:hover .dh-food-image img {
+    transform: scale(1.05);
+}
+
+
+
+/* Food information */
+
+.dh-food-information {
+    padding: 15px;
+}
+
+.dh-food-information h3 {
+    margin-bottom: 14px;
+
+    font-size: 16px;
+}
+
+.dh-food-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.dh-food-bottom strong {
+    color: #ff7200;
+
+    font-size: 17px;
+}
+
+.dh-food-bottom button {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.dh-food-bottom button:hover {
+    background: #df5e00;
+}
+
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.dh-footer-area {
+    width: 100%;
+
+    padding: 60px 5% 30px;
+
+    background: #f0f1f5;
+
+    color: #555d68;
+}
+
+.dh-footer-container {
+    width: 100%;
+    max-width: 1350px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        1fr
+        1fr
+        1fr
+        1.1fr;
+
+    gap: 45px;
+}
+
+
+
+/* Footer Brand */
+
+.dh-footer-brand {
+    padding-top: 5px;
+}
+
+.dh-footer-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.dh-footer-logo-icon {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 30px;
+}
+
+.dh-footer-logo h2 {
+    color: #ff7200;
+
+    font-size: 28px;
+}
+
+.dh-footer-logo p {
+    color: #68717c;
+
+    font-size: 12px;
+}
+
+.dh-footer-copy {
+    margin-top: 14px;
+
+    color: #68717c;
+
+    font-size: 16px;
+}
+
+
+
+/* Footer Columns */
+
+.dh-footer-column {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+}
+
+.dh-footer-column h3 {
+    margin-bottom: 3px;
+
+    color: #11151a;
+
+    font-size: 20px;
+}
+
+.dh-footer-column a {
+    width: fit-content;
+
+    color: #59616d;
+
+    font-size: 16px;
+
+    transition: 0.25s;
+}
+
+.dh-footer-column a:hover {
+    color: #ff7200;
+}
+
+
+
+/* Legal */
+
+.dh-legal-title {
+    margin-top: 32px;
+}
+
+
+
+/* Cities */
+
+.dh-city-button {
+    width: 160px;
+    height: 43px;
+
+    margin-top: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 13px;
+
+    border: 1px solid #cbd0d6;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #59616d;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+
+/* Social */
+
+.dh-social-title {
+    margin-top: 30px;
+}
+
+.dh-social-icons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+.dh-social-icons a {
+    color: #41474e;
+
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.dh-social-icons a:hover {
+    color: #ff7200;
+}
+
+
+
+/* =====================================================
+   FOOTER DIVIDER
+===================================================== */
+
+.dh-footer-divider {
+    width: 100%;
+    max-width: 1350px;
+
+    height: 1px;
+
+    margin: 55px auto 40px;
+
+    background: #aeb2b8;
+}
+
+
+
+/* =====================================================
+   APP DOWNLOAD
+===================================================== */
+
+.dh-app-area {
+    width: 100%;
+    max-width: 1350px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.dh-app-area h2 {
+    max-width: 700px;
+
+    color: #35404e;
+
+    font-size: 26px;
+
+    line-height: 1.4;
+}
+
+
+
+/* App buttons */
+
+.dh-app-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+.dh-store-button {
+    width: 240px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 18px;
+
+    border-radius: 9px;
+
+    background: #050505;
+
+    color: white;
+
+    transition: 0.3s;
+}
+
+.dh-store-button:hover {
+    transform: translateY(-3px);
+}
+
+.dh-store-button > span {
+    font-size: 32px;
+}
+
+.dh-store-button small {
+    display: block;
+
+    color: white;
+
+    font-size: 10px;
+}
+
+.dh-store-button strong {
+    display: block;
+
+    color: white;
+
+    font-size: 22px;
+}
+
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .dh-navigation {
+        gap: 18px;
+    }
+
+    .dh-menu-list {
+        gap: 18px;
+    }
+
+    .dh-search-box {
+        max-width: 350px;
+    }
+
+
+    .dh-hero-content h1 {
+        font-size: 45px;
+    }
+
+    .dh-food-circle {
+        width: 330px;
+        height: 330px;
+    }
+
+    .dh-hero-visual img {
+        width: 370px;
+    }
+
+
+    .dh-feature-area {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dh-feature-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .dh-feature-item:nth-child(-n+2) {
+        border-bottom: 1px solid #eeeeee;
+    }
+
+
+    .dh-food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .dh-footer-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dh-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .dh-app-area {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+}
+
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    /* Navbar */
+
+    .dh-navigation {
+        width: 92%;
+
+        min-height: 65px;
+
+        gap: 12px;
+    }
+
+    .dh-menu-list,
+    .dh-header-actions {
+        display: none;
+    }
+
+    .dh-search-box {
+        display: none;
+    }
+
+    .dh-mobile-menu {
+        display: block;
+
+        margin-left: auto;
+    }
+
+
+    /* Hero */
+
+    .dh-hero-section {
+        width: 92%;
+
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 5px;
+    }
+
+    .dh-hero-content {
+        width: 100%;
+
+        padding: 45px 0 10px;
+    }
+
+    .dh-hero-small-text {
+        font-size: 11px;
+    }
+
+    .dh-hero-content h1 {
+        font-size: 38px;
+    }
+
+    .dh-hero-description {
+        margin-left: auto;
+        margin-right: auto;
+
+        font-size: 14px;
+    }
+
+    .dh-hero-buttons {
+        justify-content: center;
+    }
+
+
+    /* Hero image */
+
+    .dh-hero-visual {
+        width: 100%;
+
+        height: 330px;
+    }
+
+    .dh-food-circle {
+        width: 260px;
+        height: 260px;
+    }
+
+    .dh-hero-visual img {
+        width: 300px;
+    }
+
+    .dh-taste-label {
+        top: 35px;
+        right: 5px;
+    }
+
+
+    /* Features */
+
+    .dh-feature-area {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        margin-top: 25px;
+    }
+
+    .dh-feature-item {
+        border-right: none !important;
+
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .dh-feature-item:last-child {
+        border-bottom: none;
+    }
+
+
+    /* Popular */
+
+    .dh-popular-section {
+        width: 92%;
+
+        margin-top: 50px;
+    }
+
+    .dh-section-heading {
+        align-items: flex-start;
+    }
+
+    .dh-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .dh-section-heading > a {
+        font-size: 12px;
+    }
+
+
+    .dh-food-grid {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .dh-food-image {
+        height: 135px;
+    }
+
+    .dh-food-information {
+        padding: 10px;
+    }
+
+    .dh-food-information h3 {
+        font-size: 13px;
+    }
+
+    .dh-food-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .dh-food-bottom button {
+        width: 100%;
+    }
+
+
+    /* Footer */
+
+    .dh-footer-area {
+        padding: 45px 7% 25px;
+    }
+
+    .dh-footer-container {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 35px 25px;
+    }
+
+    .dh-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .dh-footer-column h3 {
+        font-size: 18px;
+    }
+
+    .dh-footer-column a {
+        font-size: 14px;
+    }
+
+    .dh-legal-title,
+    .dh-social-title {
+        margin-top: 20px;
+    }
+
+
+    /* Footer app */
+
+    .dh-footer-divider {
+        margin: 40px auto 30px;
+    }
+
+    .dh-app-area {
+        gap: 25px;
+    }
+
+    .dh-app-area h2 {
+        font-size: 20px;
+    }
+
+    .dh-app-buttons {
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .dh-store-button {
+        width: 240px;
+    }
+
+}
+
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .dh-logo-text strong {
+        font-size: 18px;
+    }
+
+    .dh-logo-symbol {
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .dh-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .dh-hero-buttons {
+        flex-direction: column;
+    }
+
+    .dh-order-button,
+    .dh-view-button {
+        width: 180px;
+    }
+
+
+    .dh-food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dh-food-image {
+        height: 190px;
+    }
+
+
+    .dh-footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .dh-footer-brand {
+        grid-column: auto;
+
+        text-align: center;
+    }
+
+    .dh-footer-logo {
+        justify-content: center;
+    }
+
+    .dh-social-icons {
+        justify-content: flex-start;
+    }
+
+    .dh-app-area h2 {
+        font-size: 18px;
+    }
+
+    .dh-store-button {
+        width: 220px;
+        height: 68px;
+    }
+
+    .dh-store-button strong {
+        font-size: 20px;
+    }
+
+}
+
+/* =====================================================
+   DRAZO FOOD HOUSE - MENU PAGE
+   Unique Classes
+===================================================== */
+
+.dfm-menu-page {
+    width: 100%;
+    padding: 25px 5% 70px;
+    padding-top: 90px;
+    background: #f5f6f8;
+    color: #25282c;
+}
+
+
+/* =====================================================
+   MENU HERO
+===================================================== */
+
+.dfm-menu-hero {
+    width: 100%;
+    max-width: 1350px;
+
+    min-height: 210px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    padding: 25px 45px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        100deg,
+        #eeeeee,
+        #ffffff,
+        #e5e6e8
+    );
+}
+
+.dfm-menu-intro {
+    max-width: 500px;
+}
+
+.dfm-menu-intro > span {
+    color: #ff7200;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dfm-menu-intro h1 {
+    margin: 5px 0 8px;
+
+    color: #292d32;
+
+    font-size: 34px;
+    line-height: 1.05;
+}
+
+.dfm-menu-intro h1 b {
+    color: #ff7200;
+}
+
+.dfm-menu-intro p {
+    max-width: 420px;
+
+    color: #70757a;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.dfm-menu-hero-image {
+    width: 390px;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dfm-menu-hero-image img {
+    width: 350px;
+    height: 190px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 12px 8px rgba(0, 0, 0, 0.18));
+}
+
+
+/* =====================================================
+   CATEGORY BAR
+===================================================== */
+
+.dfm-category-row {
+    width: 100%;
+    max-width: 1350px;
+
+    margin: 0 auto 28px;
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 9px;
+}
+
+.dfm-category-row a {
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid #e0e1e3;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: #555b61;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.dfm-category-row a:hover,
+.dfm-category-row .dfm-category-active {
+    border-color: #ff7200;
+
+    background: #ff7200;
+
+    color: white;
+}
+
+
+/* =====================================================
+   FOOD SECTION
+===================================================== */
+
+.dfm-food-section {
+    width: 100%;
+    max-width: 1350px;
+
+    margin: 0 auto 35px;
+}
+
+.dfm-section-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+}
+
+.dfm-section-title h2 {
+    margin-bottom: 2px;
+
+    color: #272b30;
+
+    font-size: 20px;
+}
+
+.dfm-section-title p {
+    color: #85898d;
+
+    font-size: 10px;
+}
+
+.dfm-section-title > a {
+    color: #ff7200;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   FOOD GRID
+===================================================== */
+
+.dfm-food-list {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 14px;
+}
+
+
+/* =====================================================
+   FOOD CARD
+===================================================== */
+
+.dfm-food-card {
+    overflow: hidden;
+
+    border: 1px solid #e1e2e4;
+
+    border-radius: 7px;
+
+    background: white;
+
+    transition: 0.25s;
+}
+
+.dfm-food-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =====================================================
+   FOOD IMAGE
+===================================================== */
+
+.dfm-card-picture {
+    width: 100%;
+    height: 250px;
+
+    overflow: hidden;
+
+    background: #eeeeee;
+}
+
+.dfm-card-picture img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: 0.35s;
+}
+
+.dfm-food-card:hover .dfm-card-picture img {
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   CARD DETAILS
+===================================================== */
+
+.dfm-card-details {
+    padding: 9px 10px 10px;
+}
+
+.dfm-card-details h3 {
+    margin-bottom: 3px;
+
+    color: #25292d;
+
+    font-size: 12px;
+}
+
+.dfm-card-details p {
+    margin-bottom: 8px;
+
+    color: #8a8e92;
+
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   PRICE + BUTTON
+===================================================== */
+
+.dfm-price-line {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+}
+
+.dfm-price-line strong {
+    color: #ff7200;
+
+    font-size: 12px;
+}
+
+.dfm-price-line button {
+    padding: 6px 13px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.dfm-price-line button:hover {
+    background: #df5e00;
+}
+
+
+/* =====================================================
+   LARGE TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .dfm-menu-page {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .dfm-menu-hero {
+        padding: 25px 30px;
+    }
+
+    .dfm-menu-intro h1 {
+        font-size: 30px;
+    }
+
+    .dfm-menu-hero-image {
+        width: 330px;
+    }
+
+    .dfm-menu-hero-image img {
+        width: 300px;
+    }
+
+    .dfm-category-row {
+        grid-template-columns:
+            repeat(4, 1fr);
+    }
+
+    .dfm-food-list {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .dfm-menu-page {
+        padding: 15px 4% 50px;
+    }
+
+
+    /* Hero */
+
+    .dfm-menu-hero {
+        min-height: 300px;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 25px 15px;
+    }
+
+    .dfm-menu-intro {
+        max-width: 100%;
+    }
+
+    .dfm-menu-intro h1 {
+        font-size: 28px;
+    }
+
+    .dfm-menu-intro p {
+        margin: auto;
+
+        font-size: 11px;
+    }
+
+    .dfm-menu-hero-image {
+        width: 100%;
+        height: 145px;
+    }
+
+    .dfm-menu-hero-image img {
+        width: 260px;
+        height: 145px;
+    }
+
+
+    /* Categories */
+
+    .dfm-category-row {
+        display: flex;
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+
+        gap: 7px;
+
+        scrollbar-width: none;
+    }
+
+    .dfm-category-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .dfm-category-row a {
+        min-width: 80px;
+
+        flex-shrink: 0;
+
+        font-size: 10px;
+    }
+
+
+    /* Food */
+
+    .dfm-food-list {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 10px;
+    }
+
+    .dfm-card-picture {
+        height: 125px;
+    }
+
+    .dfm-card-details {
+        padding: 8px;
+    }
+
+    .dfm-card-details h3 {
+        font-size: 11px;
+    }
+
+    .dfm-card-details p {
+        font-size: 8px;
+    }
+
+    .dfm-price-line {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .dfm-price-line strong {
+        font-size: 11px;
+    }
+
+    .dfm-price-line button {
+        width: 100%;
+
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .dfm-menu-intro h1 {
+        font-size: 25px;
+    }
+
+    .dfm-section-title h2 {
+        font-size: 17px;
+    }
+
+    .dfm-section-title p {
+        font-size: 8px;
+    }
+
+    .dfm-section-title > a {
+        font-size: 9px;
+    }
+
+    .dfm-food-list {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 8px;
+    }
+
+    .dfm-card-picture {
+        height: 105px;
+    }
+
+    .dfm-card-details h3 {
+        font-size: 10px;
+    }
+
+    .dfm-card-details p {
+        display: none;
+    }
+
+    .dfm-price-line strong {
+        font-size: 10px;
+    }
+
+    .dfm-price-line button {
+        padding: 6px 5px;
+    }
+}
+
+
+
+/* =====================================================
+   DRAZO FOOD HOUSE - ABOUT PAGE
+   ALL CLASSES ARE UNIQUE
+===================================================== */
+
+.dfo-about-main {
+    width: 100%;
+    padding: 28px 7% 18px;
+    padding-top: 90px;
+    background: #f8f9fa;
+
+    overflow: hidden;
+}
+
+.dfo-about-wrap {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 45px;
+}
+
+
+/* =====================================================
+   ABOUT LEFT CONTENT
+===================================================== */
+
+.dfo-about-text {
+    width: 47%;
+}
+
+.dfo-about-small-title {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 7px;
+
+    color: #ff7200;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dfo-about-small-title span {
+    width: 28px;
+    height: 2px;
+
+    background: #ff7200;
+}
+
+
+.dfo-about-text h1 {
+    margin: 0 0 10px;
+
+    color: #26333f;
+
+    font-size: 34px;
+    line-height: 1.05;
+}
+
+.dfo-about-text h1 strong {
+    display: block;
+
+    color: #ff7200;
+
+    font-size: 36px;
+}
+
+
+.dfo-about-para {
+    max-width: 580px;
+
+    margin-bottom: 18px;
+
+    color: #60717e;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.dfo-about-features {
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+}
+
+.dfo-about-feature {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.dfo-feature-circle {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff0e2;
+
+    font-size: 18px;
+}
+
+.dfo-about-feature h3 {
+    margin-bottom: 2px;
+
+    color: #26333f;
+
+    font-size: 11px;
+}
+
+.dfo-about-feature p {
+    color: #84909a;
+
+    font-size: 8px;
+}
+
+
+/* =====================================================
+   ABOUT RIGHT IMAGE
+===================================================== */
+
+.dfo-about-photo {
+    position: relative;
+
+    width: 50%;
+    height: 270px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dfo-photo-shape {
+    width: 94%;
+    height: 255px;
+
+    overflow: hidden;
+
+    border: 2px solid #ff7200;
+
+    border-radius:
+        45% 32% 38% 28%;
+}
+
+.dfo-photo-shape img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   GOOD FOOD MESSAGE
+===================================================== */
+
+.dfo-food-message {
+    position: absolute;
+
+    z-index: 5;
+
+    top: 0;
+    left: 3%;
+
+    width: 140px;
+
+    padding: 12px 15px;
+
+    border-radius: 25px 30px 20px 30px;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-family: cursive;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    text-align: center;
+
+    transform: rotate(-4deg);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.dfo-food-message span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   JOURNEY SECTION
+===================================================== */
+
+.dfo-journey {
+    width: 100%;
+
+    padding: 20px 7% 18px;
+
+    background: #ffffff;
+}
+
+.dfo-journey-wrap {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 45px;
+}
+
+
+/* Journey Text */
+
+.dfo-journey-content {
+    width: 42%;
+}
+
+.dfo-journey-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 5px;
+
+    color: #ff7200;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.dfo-journey-label span {
+    width: 28px;
+    height: 2px;
+
+    background: #ff7200;
+}
+
+.dfo-journey-content h2 {
+    margin-bottom: 6px;
+
+    color: #26333f;
+
+    font-size: 25px;
+}
+
+.dfo-journey-content p {
+    max-width: 510px;
+
+    margin-bottom: 10px;
+
+    color: #60717e;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Learn More */
+
+.dfo-journey-button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 7px 17px;
+
+    border-radius: 20px;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.25s;
+}
+
+.dfo-journey-button:hover {
+    background: #df5e00;
+}
+
+.dfo-journey-button span {
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   JOURNEY IMAGE
+===================================================== */
+
+.dfo-journey-photo {
+    position: relative;
+
+    width: 55%;
+    height: 145px;
+
+    overflow: hidden;
+
+    border-radius: 70px 25px 70px 25px;
+}
+
+.dfo-journey-photo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* Journey Note */
+
+.dfo-journey-note {
+    position: absolute;
+
+    right: 30px;
+    top: 28px;
+
+    color: #33424d;
+
+    font-family: cursive;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dfo-journey-note b {
+    display: block;
+
+    color: #ff7200;
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .dfo-about-main,
+    .dfo-journey {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .dfo-about-wrap,
+    .dfo-journey-wrap {
+        gap: 25px;
+    }
+
+    .dfo-about-text h1 {
+        font-size: 29px;
+    }
+
+    .dfo-about-text h1 strong {
+        font-size: 30px;
+    }
+
+    .dfo-about-features {
+        gap: 12px;
+    }
+
+    .dfo-about-feature h3 {
+        font-size: 10px;
+    }
+
+    .dfo-about-photo {
+        height: 245px;
+    }
+
+    .dfo-photo-shape {
+        height: 230px;
+    }
+
+    .dfo-journey-photo {
+        height: 135px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .dfo-about-main {
+        padding: 35px 5% 35px;
+        padding-top: 50px;
+    }
+
+    .dfo-about-wrap {
+        flex-direction: column;
+
+        gap: 30px;
+    }
+
+    .dfo-about-text {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .dfo-about-small-title {
+        justify-content: center;
+    }
+
+    .dfo-about-text h1 {
+        font-size: 29px;
+    }
+
+    .dfo-about-text h1 strong {
+        font-size: 29px;
+    }
+
+    .dfo-about-para {
+        margin-left: auto;
+        margin-right: auto;
+
+        font-size: 11px;
+    }
+
+
+    /* Features */
+
+    .dfo-about-features {
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+    .dfo-about-feature {
+        min-width: 145px;
+
+        text-align: left;
+    }
+
+
+    /* Image */
+
+    .dfo-about-photo {
+        width: 100%;
+
+        height: 240px;
+    }
+
+    .dfo-photo-shape {
+        width: 100%;
+
+        height: 230px;
+
+        border-radius: 30px;
+    }
+
+    .dfo-food-message {
+        left: 5px;
+
+        width: 125px;
+
+        font-size: 13px;
+    }
+
+
+    /* Journey */
+
+    .dfo-journey {
+        padding: 30px 5px 35px;
+    }
+
+    .dfo-journey-wrap {
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+    .dfo-journey-content {
+        width: 90%;
+
+        text-align: center;
+    }
+
+    .dfo-journey-label {
+        justify-content: center;
+    }
+
+    .dfo-journey-content h2 {
+        font-size: 21px;
+    }
+
+    .dfo-journey-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dfo-journey-photo {
+        width: 90%;
+
+        height: 170px;
+
+        border-radius: 25px;
+    }
+
+    .dfo-journey-note {
+        right: 15px;
+
+        font-size: 11px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 430px) {
+
+    .dfo-about-text h1 {
+        font-size: 25px;
+    }
+
+    .dfo-about-text h1 strong {
+        font-size: 25px;
+    }
+
+    .dfo-about-features {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+    }
+
+    .dfo-about-feature {
+        width: 190px;
+    }
+
+    .dfo-about-photo {
+        height: 205px;
+    }
+
+    .dfo-photo-shape {
+        height: 195px;
+    }
+
+    .dfo-food-message {
+        width: 110px;
+
+        padding: 9px;
+
+        font-size: 11px;
+    }
+
+    .dfo-journey-photo {
+        width: 100%;
+
+        height: 145px;
+    }
+
+}
+
+/* =========================================================
+   DRAZO FOOD HOUSE
+   SPECIALTIES + MISSION + REVIEWS + GALLERY + CTA
+
+   All classes are unique
+========================================================= */
+
+
+/* =========================================================
+   COMMON HEADING
+========================================================= */
+
+.dsp-section-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.dsp-heading-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    color: #ef302d;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    font-family: cursive;
+}
+
+.dsp-heading-label span {
+    font-size: 25px;
+}
+
+.dsp-section-heading h2 {
+    margin: 8px 0;
+
+    color: #1d2b38;
+
+    font-size: 34px;
+}
+
+.dsp-section-heading h2 strong {
+    color: #ef302d;
+}
+
+.dsp-heading-line {
+    width: 50px;
+    height: 3px;
+
+    margin: auto;
+
+    background: #ef302d;
+}
+
+
+/* =========================================================
+   OUR SPECIALTIES
+========================================================= */
+
+.dsp-specialties {
+    width: 100%;
+
+    padding: 35px 7% 38px;
+
+    background: #ffffff;
+}
+
+
+.dsp-category-grid {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 18px;
+}
+
+
+.dsp-category-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid #e3e3e3;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+
+.dsp-category-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+
+.dsp-category-image {
+    width: 100%;
+    height: 160px;
+
+    overflow: hidden;
+}
+
+
+.dsp-category-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: 0.4s;
+}
+
+
+.dsp-category-card:hover
+.dsp-category-image img {
+    transform: scale(1.08);
+}
+
+
+/* Category Icon */
+
+.dsp-category-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: -28px auto 5px;
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 3px solid white;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 23px;
+}
+
+
+.dsp-burger-icon {
+    background: #ed2d32;
+}
+
+.dsp-pizza-icon {
+    background: #f7a900;
+}
+
+.dsp-sandwich-icon {
+    background: #55a832;
+}
+
+.dsp-pasta-icon {
+    background: #f25b28;
+}
+
+.dsp-dessert-icon {
+    background: #ed3e65;
+}
+
+
+.dsp-category-card h3 {
+    padding: 8px 10px 20px;
+
+    color: #1d2b38;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   OUR MISSION
+========================================================= */
+
+.dsp-mission {
+    width: 100%;
+    min-height: 320px;
+
+    padding: 35px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    background: #faf1e6;
+
+    overflow: hidden;
+}
+
+
+.dsp-mission-content {
+    width: 50%;
+
+    padding-left: 2%;
+}
+
+
+.dsp-mission-title {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+.dsp-mission-symbol {
+    font-size: 35px;
+}
+
+
+.dsp-mission-title h2 {
+    color: #ef302d;
+
+    font-size: 28px;
+
+    font-family: cursive;
+}
+
+
+.dsp-mission-text {
+    max-width: 600px;
+
+    color: #1d2b38;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+
+.dsp-mission-line {
+    width: 48px;
+    height: 3px;
+
+    margin: 18px 0;
+
+    background: #ef302d;
+}
+
+
+/* Mission Points */
+
+.dsp-mission-points {
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+}
+
+
+.dsp-mission-point {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #1d2b38;
+
+    font-size: 12px;
+}
+
+
+.dsp-mission-point span {
+    font-size: 21px;
+}
+
+
+.dsp-mission-image {
+    width: 48%;
+    height: 300px;
+
+    overflow: hidden;
+
+    border-radius: 50% 0 0 50%;
+}
+
+
+.dsp-mission-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   CUSTOMER REVIEWS
+========================================================= */
+
+.dsp-reviews {
+    width: 100%;
+
+    padding: 35px 7% 25px;
+
+    background: #ffffff;
+}
+
+
+.dsp-review-heading {
+    margin-bottom: 25px;
+}
+
+
+.dsp-review-grid {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.dsp-review-card {
+    padding: 17px 20px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    transition: 0.3s;
+}
+
+
+.dsp-review-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.dsp-review-user {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 12px;
+}
+
+
+.dsp-review-user img {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+
+.dsp-review-user h3 {
+    margin-bottom: 5px;
+
+    color: #1d2b38;
+
+    font-size: 14px;
+}
+
+
+.dsp-stars {
+    color: #ffb400;
+
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+
+.dsp-review-card > p {
+    color: #303c47;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOD GALLERY
+========================================================= */
+
+.dsp-gallery {
+    width: 100%;
+
+    padding: 15px 7% 35px;
+
+    background: #ffffff;
+}
+
+
+.dsp-gallery-grid {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 10px;
+}
+
+
+.dsp-gallery-item {
+    height: 125px;
+
+    overflow: hidden;
+
+    border-radius: 7px;
+}
+
+
+.dsp-gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: 0.4s;
+}
+
+
+.dsp-gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+
+/* =========================================================
+   CALL TO ACTION
+========================================================= */
+
+.dsp-order-banner {
+    position: relative;
+
+    width: 100%;
+    min-height: 230px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #101010;
+}
+
+
+.dsp-order-content {
+    position: relative;
+    z-index: 2;
+
+    width: 58%;
+
+    padding-left: 11%;
+}
+
+
+.dsp-order-small {
+    margin-bottom: 5px;
+
+    color: #ef302d;
+
+    font-family: cursive;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+
+.dsp-order-small span {
+    margin-right: 8px;
+}
+
+
+.dsp-order-content h2 {
+    margin-bottom: 18px;
+
+    color: white;
+
+    font-size: 29px;
+}
+
+
+.dsp-order-content h2 strong {
+    color: #ffb300;
+}
+
+
+.dsp-order-button {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 28px;
+
+    border-radius: 30px;
+
+    background: #ef302d;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+.dsp-order-button:hover {
+    background: #ffb300;
+
+    transform: translateY(-2px);
+}
+
+
+.dsp-order-image {
+    position: absolute;
+
+    right: 0;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+}
+
+
+.dsp-order-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* Dark overlay */
+
+.dsp-order-image::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 35%;
+    height: 100%;
+
+    background: linear-gradient(
+        to right,
+        #101010,
+        transparent
+    );
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dsp-specialties,
+    .dsp-reviews,
+    .dsp-gallery {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+
+    .dsp-category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+    .dsp-mission {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+
+    .dsp-mission-text {
+        font-size: 20px;
+    }
+
+
+    .dsp-review-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .dsp-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+    .dsp-order-content {
+        padding-left: 7%;
+    }
+
+
+    .dsp-order-content h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .dsp-section-heading h2 {
+        font-size: 27px;
+    }
+
+
+    /* Categories */
+
+    .dsp-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 12px;
+    }
+
+
+    .dsp-category-image {
+        height: 135px;
+    }
+
+
+    .dsp-category-card h3 {
+        font-size: 15px;
+    }
+
+
+    /* Mission */
+
+    .dsp-mission {
+        flex-direction: column;
+
+        padding: 35px 6%;
+
+        text-align: center;
+    }
+
+
+    .dsp-mission-content {
+        width: 100%;
+
+        padding: 0;
+    }
+
+
+    .dsp-mission-title {
+        justify-content: center;
+    }
+
+
+    .dsp-mission-text {
+        margin: auto;
+
+        font-size: 19px;
+    }
+
+
+    .dsp-mission-line {
+        margin: 15px auto;
+    }
+
+
+    .dsp-mission-points {
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    .dsp-mission-image {
+        width: 100%;
+        height: 230px;
+
+        border-radius: 20px;
+    }
+
+
+    /* Reviews */
+
+    .dsp-review-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .dsp-review-card > p {
+        font-size: 13px;
+    }
+
+
+    /* Gallery */
+
+    .dsp-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 7px;
+    }
+
+
+    .dsp-gallery-item {
+        height: 100px;
+    }
+
+
+    /* CTA */
+
+    .dsp-order-banner {
+        min-height: 300px;
+    }
+
+
+    .dsp-order-content {
+        width: 100%;
+
+        padding: 35px 7%;
+
+        text-align: center;
+    }
+
+
+    .dsp-order-small {
+        font-size: 27px;
+    }
+
+
+    .dsp-order-content h2 {
+        font-size: 22px;
+    }
+
+
+    .dsp-order-image {
+        width: 100%;
+
+        opacity: 0.35;
+    }
+
+
+    .dsp-order-image::after {
+        display: none;
+    }
+
+
+    .dsp-order-button {
+        position: relative;
+        z-index: 3;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .dsp-specialties {
+        padding: 30px 4%;
+    }
+
+
+    .dsp-heading-label {
+        font-size: 17px;
+    }
+
+
+    .dsp-section-heading h2 {
+        font-size: 23px;
+    }
+
+
+    .dsp-category-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .dsp-category-image {
+        height: 115px;
+    }
+
+
+    .dsp-category-icon {
+        width: 45px;
+        height: 45px;
+
+        margin-top: -23px;
+
+        font-size: 18px;
+    }
+
+
+    .dsp-category-card h3 {
+        font-size: 13px;
+    }
+
+
+    .dsp-mission-text {
+        font-size: 17px;
+    }
+
+
+    .dsp-mission-points {
+        flex-direction: column;
+        align-items: flex-start;
+
+        margin: auto;
+        width: fit-content;
+    }
+
+
+    .dsp-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .dsp-gallery-item {
+        height: 120px;
+    }
+
+
+    .dsp-order-content h2 {
+        font-size: 20px;
+    }
+
+
+    .dsp-order-button {
+        padding: 10px 22px;
+
+        font-size: 14px;
+    }
+}
+
+/* =====================================================
+   DRAZO FOOD HOUSE - CONTACT PAGE
+   UNIQUE CLASS NAMES
+===================================================== */
+
+.dfc-contact-page {
+    width: 100%;
+    padding-top: 70px;
+    background: #ffffff;
+    color: #202d38;
+}
+
+
+/* =====================================================
+   CONTACT HERO
+===================================================== */
+
+.dfc-contact-hero {
+    position: relative;
+
+    width: 100%;
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #15191b;
+}
+
+
+.dfc-contact-hero-food {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 150px;
+    height: 120px;
+}
+
+
+.dfc-contact-hero-food img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+.dfc-contact-hero-text {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+}
+
+
+.dfc-contact-hero-text h1 {
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-size: 41px;
+}
+
+
+.dfc-contact-hero-text h1 span {
+    margin: 0 7px;
+
+    color: #ff7200;
+}
+
+
+.dfc-contact-hero-text h1 strong {
+    color: #ff7200;
+}
+
+
+.dfc-contact-hero-text p {
+    max-width: 430px;
+
+    color: #c1bfbf;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   MAIN CONTACT AREA
+===================================================== */
+
+.dfc-contact-main {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: auto;
+
+    padding: 18px 20px;
+
+    display: grid;
+
+    grid-template-columns: 42% 58%;
+
+    gap: 15px;
+
+    background: #f7f7f7;
+}
+
+
+/* =====================================================
+   INFORMATION BOXES
+===================================================== */
+
+.dfc-contact-info {
+    position: relative;
+}
+
+
+.dfc-info-box {
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 5px;
+
+    padding: 8px;
+
+    border: 1px solid #e6e6e6;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+
+.dfc-info-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff7200;
+
+    color: #ffffff;
+
+    font-size: 15px;
+}
+
+
+.dfc-info-box h3 {
+    margin-bottom: 3px;
+
+    color: #27333d;
+
+    font-size: 15px;
+}
+
+
+.dfc-info-box p {
+    color: #78838c;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   LEFT BURGER
+===================================================== */
+
+.dfc-info-food {
+    position: relative;
+
+    height: 90px;
+
+    margin-top: 5px;
+
+    display: flex;
+    align-items: center;
+}
+
+
+.dfc-info-food img {
+    width: 500px;
+    height: 100px;
+    padding-top: 10px;
+    object-fit: contain;
+}
+
+
+.dfc-info-food span {
+    color: #ff7200;
+
+    font-family: cursive;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transform: rotate(-5deg);
+}
+
+
+/* =====================================================
+   MESSAGE CARD
+===================================================== */
+
+.dfc-message-card {
+    padding: 13px;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+.dfc-message-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 10px;
+}
+
+
+.dfc-message-icon {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff7200;
+
+    color: #ffffff;
+
+    font-size: 15px;
+}
+
+
+.dfc-message-heading h2 {
+    margin-bottom: 2px;
+
+    color: #27333d;
+
+    font-size: 18px;
+}
+
+
+.dfc-message-heading p {
+    color: #7c858d;
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.dfc-form-group {
+    margin-bottom: 7px;
+}
+
+
+.dfc-form-group label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #34414b;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.dfc-form-group input,
+.dfc-form-group select,
+.dfc-form-group textarea {
+    width: 100%;
+
+    padding: 6px 8px;
+
+    border: 1px solid #dfe3e5;
+
+    border-radius: 4px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #555;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+}
+
+
+.dfc-form-group input,
+.dfc-form-group select {
+    height: 25px;
+}
+
+
+.dfc-form-group textarea {
+    height: 65px;
+
+    resize: vertical;
+}
+
+
+.dfc-form-group input:focus,
+.dfc-form-group select:focus,
+.dfc-form-group textarea:focus {
+    border-color: #ff7200;
+}
+
+
+/* =====================================================
+   SEND BUTTON
+===================================================== */
+
+.dfc-send-button {
+    width: 100%;
+
+    height: 28px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: #ff7200;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.dfc-send-button:hover {
+    background: #e46000;
+}
+
+
+/* =====================================================
+   FIND US
+===================================================== */
+
+.dfc-find-section {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: auto;
+
+    padding: 15px 20px;
+
+    display: grid;
+
+    grid-template-columns: 40% 60%;
+
+    gap: 20px;
+
+    background: #ffffff;
+}
+
+
+.dfc-find-content {
+    padding-top: 4px;
+}
+
+
+.dfc-find-title {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 5px;
+}
+
+
+.dfc-find-icon {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff7200;
+
+    color: white;
+
+    font-size: 16px;
+}
+
+
+.dfc-find-title h2 {
+    color: #26343e;
+
+    font-size: 16px;
+}
+
+
+.dfc-find-description {
+    margin-bottom: 10px;
+
+    color: #79848c;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+}
+
+
+.dfc-location-detail {
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+
+.dfc-location-detail > span {
+    color: #ff7200;
+
+    font-size: 15px;
+}
+
+
+.dfc-location-detail strong {
+    color: #303d47;
+
+    font-size: 14px;
+}
+
+
+.dfc-location-detail p {
+    margin-top: 2px;
+
+    color: #808283;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   MAP
+===================================================== */
+
+.dfc-map-area {
+    position: relative;
+
+    height: 140px;
+
+    overflow: hidden;
+
+    border-radius: 5px;
+
+    background: #e9edf0;
+}
+
+
+.dfc-map-area img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+.dfc-map-marker {
+    position: absolute;
+
+    left: 48%;
+    top: 47%;
+
+    font-size: 22px;
+
+    transform: translate(-50%, -50%);
+}
+
+
+.dfc-map-label {
+    position: absolute;
+
+    left: 46%;
+    top: 28%;
+
+    padding: 5px 7px;
+
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+}
+
+
+.dfc-map-label strong {
+    display: block;
+
+    color: #3a4650;
+
+    font-size: 7px;
+}
+
+
+.dfc-map-label small {
+    color: #7d858c;
+
+    font-size: 5px;
+}
+
+
+/* =====================================================
+   BOTTOM ORDER BANNER
+===================================================== */
+
+.dfc-contact-order {
+    position: relative;
+
+    width: 100%;
+    min-height: 120px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #111111;
+}
+
+
+.dfc-order-text {
+    position: relative;
+    z-index: 3;
+
+    width: 55%;
+
+    padding-left: 17%;
+}
+
+
+.dfc-order-text h2 {
+    margin-bottom: 0;
+
+    color: #ff7200;
+
+    font-family: cursive;
+
+    font-size: 30px;
+}
+
+
+.dfc-order-text p {
+    margin-bottom: 7px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.dfc-order-text p strong {
+    color: #ffb000;
+}
+
+
+.dfc-order-btn {
+    display: inline-block;
+
+    padding: 5px 13px;
+
+    border-radius: 20px;
+
+    background: #ff7200;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+.dfc-order-btn:hover {
+    background: #ffb000;
+}
+
+
+.dfc-order-food {
+    position: absolute;
+
+    right: 0;
+    top: 0;
+
+    width: 48%;
+    height: 100%;
+}
+
+
+.dfc-order-food img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .dfc-contact-main {
+        grid-template-columns: 1fr;
+    }
+
+    .dfc-find-section {
+        grid-template-columns: 1fr;
+    }
+
+    .dfc-map-area {
+        height: 200px;
+    }
+
+    .dfc-order-text {
+        padding-left: 8%;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .dfc-contact-hero {
+        height: 135px;
+    }
+
+    .dfc-contact-hero-text h1 {
+        font-size: 25px;
+    }
+
+    .dfc-contact-hero-text p {
+        max-width: 280px;
+
+        font-size: 8px;
+    }
+
+    .dfc-contact-hero-food {
+        width: 100px;
+        height: 85px;
+    }
+
+
+    .dfc-contact-main {
+        padding: 15px 10px;
+    }
+
+
+    .dfc-find-section {
+        padding: 15px 10px;
+    }
+
+
+    .dfc-map-area {
+        height: 180px;
+    }
+
+
+    .dfc-contact-order {
+        min-height: 150px;
+    }
+
+
+    .dfc-order-text {
+        width: 100%;
+
+        padding: 25px;
+
+        text-align: center;
+    }
+
+
+    .dfc-order-food {
+        width: 100%;
+
+        opacity: 0.3;
+    }
+
+
+    .dfc-order-text h2 {
+        font-size: 24px;
+    }
+
+
+    .dfc-order-text p {
+        font-size: 16px;
+    }
+
+
+    .dfc-order-btn {
+        padding: 8px 16px;
+
+        font-size: 10px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .dfc-contact-hero {
+        height: 120px;
+    }
+
+    .dfc-contact-hero-text h1 {
+        font-size: 22px;
+    }
+
+    .dfc-info-box {
+        min-height: 60px;
+    }
+
+    .dfc-map-area {
+        height: 160px;
+    }
+
+    .dfc-order-text h2 {
+        font-size: 21px;
+    }
+
+    .dfc-order-text p {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   DRAZO LOGIN BOX
+   UNIQUE CLASS NAMES
+========================================= */
+.dlf-box-login{
+    padding-top: 100px;
+    padding-left: 500px;
+}
+.dfl-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 28px 23px;
+    height: 450px;
+
+    border: 1px solid #292c2e;
+    border-radius: 15px;
+
+    background: #0d0f10;
+
+    box-shadow: 0 10px 500px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.dfl-heading {
+    margin-bottom: 27px;
+    text-align: center;
+}
+
+
+.dfl-heading h2 {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: 29px;
+    font-weight: 700;
+}
+
+
+.dfl-heading h2 span {
+    color: #ff6800;
+}
+
+
+.dfl-heading p {
+    margin: 0;
+
+    color: #a6a6a6;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.dfl-form {
+    width: 100%;
+}
+
+
+/* =========================================
+   INPUT FIELD
+========================================= */
+
+.dfl-field {
+    width: 100%;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 11px;
+
+    border: 1px solid #404346;
+    border-radius: 7px;
+
+    background: #3d3d3d;
+
+    transition: 0.3s;
+}
+
+
+.dfl-field:focus-within {
+    border-color: #ff6800;
+}
+
+
+.dfl-field-icon {
+    width: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #d8d8d8;
+
+    font-size: 16px;
+}
+
+
+.dfl-field input {
+    width: 100%;
+    height: 100%;
+
+    padding-right: 10px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 10px;
+}
+
+
+.dfl-field input::placeholder {
+    color: #909090;
+}
+
+
+.dfl-eye-icon {
+    padding: 0 11px;
+
+    color: #d0d0d0;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.dfl-options {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 13px 0 18px;
+}
+
+
+.dfl-remember {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #d2d2d2;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.dfl-remember input {
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+
+    accent-color: #ff6800;
+
+    cursor: pointer;
+}
+
+
+.dfl-forgot {
+    color: #ff6800;
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+
+.dfl-forgot:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.dfl-login-btn {
+    width: 100%;
+    height: 40px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #ff6800;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.dfl-login-btn span {
+    margin-left: 7px;
+
+    font-size: 16px;
+}
+
+
+.dfl-login-btn:hover {
+    background: #ff791c;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.dfl-divider {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 20px 0 18px;
+}
+
+
+.dfl-divider span {
+    flex: 1;
+
+    height: 1px;
+
+    background: #414345;
+}
+
+
+.dfl-divider p {
+    margin: 0;
+
+    color: #a7a7a7;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   GOOGLE BUTTON
+========================================= */
+
+.dfl-google-btn {
+    width: 100%;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 1px solid #414345;
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: #eeeeee;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.dfl-google-btn:hover {
+    background: #17191a;
+
+    border-color: #ff6800;
+}
+
+
+.dfl-google-letter {
+    font-size: 17px;
+    font-weight: bold;
+
+    color: #4285f4;
+}
+
+
+/* =========================================
+   SIGN UP
+========================================= */
+
+.dfl-signup {
+    margin: 17px 0 0;
+
+    text-align: center;
+
+    color: #a0a0a0;
+
+    font-size: 13px;
+}
+
+
+.dfl-signup a {
+    margin-left: 3px;
+
+    color: #ff6800;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.dfl-signup a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+
+    .dfl-box {
+        max-width: 100%;
+
+        padding: 24px 18px;
+
+        border-radius: 12px;
+    }
+
+
+    .dfl-heading h2 {
+        font-size: 26px;
+    }
+
+
+    .dfl-heading p {
+        font-size: 10px;
+    }
+
+
+    .dfl-field {
+        height: 38px;
+    }
+
+
+    .dfl-login-btn {
+        height: 40px;
+    }
+}
+
+
+@media (max-width: 350px) {
+
+    .dfl-box {
+        padding: 21px 15px;
+    }
+
+
+    .dfl-heading h2 {
+        font-size: 24px;
+    }
+
+
+    .dfl-options {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+
+    .dfl-forgot {
+        align-self: flex-end;
+    }
+}
+
+/* ================= CART SECTION ================= */
+
+.food-cart-section {
+    width: 100%;
+    min-height: 600px;
+    padding: 35px 4%;
+    background: #f9fafa;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.food-cart-heading {
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.food-cart-heading h1 {
+    margin: 0;
+    padding-top: 65px;
+    font-size: 40px;
+    color: #ff7200;
+}
+
+.food-cart-heading h1 span {
+    color: #ff791c;
+}
+
+.food-cart-heading p {
+    margin: 6px 0 0;
+    color: #747577;
+    font-size: 14px;
+}
+
+
+/* ================= CART LAYOUT ================= */
+
+.food-cart-layout {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+
+/* ================= PRODUCT BOX ================= */
+
+.food-cart-box {
+    background: #f7f9fb;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.food-cart-header,
+.food-cart-item {
+    display: grid;
+    grid-template-columns: 2.6fr 0.7fr 0.8fr 0.8fr 0.4fr;
+    align-items: center;
+    column-gap: 12px;
+}
+
+.food-cart-header {
+    padding: 0 0 12px;
+    border-bottom: 1px solid #273136;
+    color: #151515;
+    font-size: 12px;
+}
+
+.food-cart-item {
+    min-height: 74px;
+    padding: 10px 0;
+    border-bottom: 1px solid #273136;
+}
+
+
+/* ================= PRODUCT INFO ================= */
+
+.food-product-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.food-product-info img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.food-product-info h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #181717;
+}
+
+.food-product-info p {
+    margin: 0 0 3px;
+    font-size: 10px;
+    color: #f4f2f2;
+}
+
+.food-product-info small {
+    font-size: 8px;
+    color: #9da5aa;
+}
+
+
+/* ================= PRICE ================= */
+
+.food-product-price,
+.food-item-total {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.food-product-price {
+    color: #e8781c;
+}
+
+.food-item-total {
+    color: #131313;
+}
+
+
+/* ================= QUANTITY ================= */
+
+.food-quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 24px;
+    border: 1px solid #344047;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.food-quantity-control button {
+    width: 20px;
+    height: 100%;
+    border: none;
+    color: #121212;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.food-quantity-control button:hover {
+    background: #ff7200;
+}
+
+.food-qty-value {
+    width: 20px;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* ================= REMOVE ================= */
+
+.food-remove-btn {
+    border: none;
+    background: transparent;
+    color: #171717;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.food-remove-btn:hover {
+    color: #ff7200;
+}
+
+
+/* ================= CONTINUE SHOPPING ================= */
+
+.food-continue-shopping {
+    display: inline-block;
+    margin-top: 10px;
+    color: #151414;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.food-continue-shopping:hover {
+    color: #d47a12;
+}
+
+
+/* ================= ORDER SUMMARY ================= */
+
+.food-order-summary {
+    background: #ebedee;
+    border: 1px solid #20292e;
+    border-radius: 6px;
+    padding: 14px;
+    min-height: 250px;
+}
+
+.food-order-summary h2 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    color: #0f0e0e;
+}
+
+.food-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    color: #171717;
+    font-size: 11px;
+}
+
+.food-summary-row strong {
+    color: #615f5f;
+}
+
+.food-free-shipping {
+    color: #22c55e !important;
+}
+
+.food-summary-line {
+    height: 1px;
+    background: #363739;
+    margin: 16px 0;
+}
+
+.food-final-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.food-final-total span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #050505;
+}
+
+.food-final-total strong {
+    color: #ff7200;
+    font-size: 18px;
+}
+
+
+/* ================= CHECKOUT ================= */
+
+.food-checkout-btn {
+    width: 100%;
+    height: 34px;
+    border: none;
+    border-radius: 5px;
+    background: #ff7200;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.food-checkout-btn:hover {
+    background: #e66300;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 800px) {
+
+    .food-cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .food-cart-header {
+        display: none;
+    }
+
+    .food-cart-item {
+        grid-template-columns: 1fr 0.5fr;
+        row-gap: 12px;
+        padding: 15px 0;
+    }
+
+    .food-product-info {
+        grid-column: 1 / 3;
+    }
+
+    .food-product-price {
+        grid-column: 1;
+    }
+
+    .food-quantity-control {
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    .food-item-total {
+        grid-column: 1;
+    }
+
+    .food-remove-btn {
+        grid-column: 2;
+        justify-self: end;
+    }
+}
+
+/* ==========================================
+   DRAZO JAVASCRIPT ANIMATIONS
+========================================== */
+
+
+/* Hero Left */
+.dh-js-hero-left {
+    animation: dhHeroLeft 1s ease forwards;
+}
+
+
+/* Hero Right */
+.dh-js-hero-right {
+    animation: dhHeroRight 1s ease forwards;
+}
+
+
+/* Hero Left Animation */
+@keyframes dhHeroLeft {
+
+    from {
+        opacity: 0;
+        transform: translateX(-70px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* Hero Right Animation */
+@keyframes dhHeroRight {
+
+    from {
+        opacity: 0;
+        transform: translateX(70px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+}
+
+
+/* Food Cards */
+.dh-food-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease,
+        box-shadow .3s ease;
+}
+
+
+.dh-food-card.dh-js-card-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Food Card Hover */
+.dh-food-card:hover {
+    transform: translateY(-10px);
+}
+
+
+/* Feature Items */
+.dh-feature-item {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+}
+
+
+.dh-feature-item.dh-js-feature-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Food Image Zoom */
+.dh-food-image img {
+    transition: transform .4s ease;
+}
+
+
+.dh-food-image img.dh-js-image-zoom {
+    transform: scale(1.12);
+}
+
+
+/* Order Button */
+.dh-order-button {
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.dh-order-button:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+
+.dh-order-button.dh-js-button-click {
+    transform: scale(.92);
+}
+
+
+/* Add To Cart */
+.dh-food-bottom button {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.dh-food-bottom button:hover {
+    transform: translateY(-3px);
+}
+
+
+.dh-food-bottom button.dh-js-cart-click {
+    transform: scale(.9);
+}
+
+
+/* Cart Bounce */
+.dh-action-cart.dh-js-cart-bounce {
+    animation: dhCartBounce .5s ease;
+}
+
+
+@keyframes dhCartBounce {
+
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.18);
+    }
+
+    70% {
+        transform: scale(.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* Navbar Scroll */
+.dh-main-header.dh-js-header-scroll {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+
+/* Location Animation */
+.dh-location-item {
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+
+.dh-location-item:hover {
+    transform: translateX(6px);
+}
+
+/* =========================================
+   MENU PAGE ANIMATIONS
+========================================= */
+
+/* Food card starting position */
+
+.dfm-card-hidden {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+
+/* Food card visible */
+
+.dfm-card-show {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+
+/* Hero text */
+
+.dfm-hero-text-animation {
+    animation: dfmHeroText 0.9s ease forwards;
+}
+
+
+/* Hero image */
+
+.dfm-hero-image-animation {
+    animation: dfmHeroImage 1s ease forwards;
+}
+
+
+/* Hero text animation */
+
+@keyframes dfmHeroText {
+
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* Hero image animation */
+
+@keyframes dfmHeroImage {
+
+    from {
+        opacity: 0;
+        transform: translateX(60px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+}
+
+
+/* Search result */
+
+.dfm-search-show {
+    animation: dfmSearchShow 0.4s ease;
+}
+
+@keyframes dfmSearchShow {
+
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Category click */
+
+.dfm-category-selected {
+    transform: translateY(-3px) scale(1.05);
+    transition: 0.3s ease;
+}
+
+
+/* Cart count */
+
+#cart-count {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+
+/* Food image */
+
+.dfm-card-picture img {
+    transition: transform 0.4s ease;
+}
+
+
+/* Add to cart button */
+
+.dfm-price-line button {
+    transition:
+        transform 0.2s ease,
+        background 0.3s ease;
+}
+
+
+/* Location */
+
+.dh-location-item {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.dh-location-item:hover {
+    transform: translateX(5px);
+}
+
+/* Responsive navigation and narrow-screen layout corrections */
+@media (max-width: 850px) {
+    .dh-navigation {
+        position: relative;
+        flex-wrap: wrap;
+        min-height: 65px;
+        gap: 12px;
+    }
+
+    .dh-menu-list,
+    .dh-header-actions,
+    .dh-search-box {
+        display: none;
+    }
+
+    .dh-mobile-menu {
+        display: block;
+        margin-left: auto;
+    }
+
+    .dh-mobile-menu {
+        order: 2;
+        min-width: 42px;
+        min-height: 42px;
+    }
+
+    .dh-main-header.dh-nav-open .dh-menu-list {
+        order: 3;
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 4px 0;
+    }
+
+    .dh-main-header.dh-nav-open .dh-menu-list a {
+        display: block;
+        padding: 10px 8px;
+    }
+
+    .dh-main-header.dh-nav-open .dh-search-box {
+        order: 4;
+        display: flex;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0 0 8px;
+    }
+
+    .dh-main-header.dh-nav-open .dh-header-actions {
+        order: 5;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+    }
+
+    .dh-location-dropdown {
+        width: min(500px, calc(100vw - 24px));
+        padding: 18px;
+    }
+
+    .dh-js-hero-left {
+        animation-name: dhHeroLeftMobile;
+    }
+
+    .dh-js-hero-right {
+        animation-name: dhHeroRightMobile;
+    }
+
+    .dfc-contact-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dfc-contact-info,
+    .dfc-message-card {
+        min-width: 0;
+    }
+
+    .dfc-info-food {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dfc-info-food img {
+        width: calc(100% - 55px);
+        max-width: 500px;
+        min-width: 0;
+    }
+
+    .dh-hero-section {
+        gap: 12px;
+    }
+
+    .dh-hero-content,
+    .dh-hero-visual {
+        min-width: 0;
+    }
+}
+
+@keyframes dhHeroLeftMobile {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dhHeroRightMobile {
+    from { opacity: 0; transform: translateY(14px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dlf-box-login {
+    width: 100%;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    justify-content: center;
+    padding: 100px 16px 40px;
+}
+
+.dfl-box {
+    height: auto;
+    min-height: 450px;
+}
+
+.dh-admin-link {
+    display: inline-flex;
+    margin-top: 15px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 23px;
+    border: 1px solid #999;
+    border-radius: 25px;
+    background: white;
+    color: #30353a;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dh-admin-link:hover {
+    border-color: #2f855a;
+    background: #2f855a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.dh-hero-visual {
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 25px;
+    background: #fff;
+}
+
+.dh-hero-visual .dh-food-circle {
+    display: none;
+}
+
+.dh-hero-visual .dh-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: inherit;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateX(7%);
+    transition: opacity .7s ease, transform .9s ease;
+}
+
+.dh-hero-visual .dh-hero-slide.is-active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.dh-hero-visual::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, transparent 65%, rgba(24, 28, 25, .12));
+    content: "";
+    pointer-events: none;
+}
+
+.dh-hero-slider-controls {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 28px;
+    background: rgba(23, 27, 31, .78);
+    backdrop-filter: blur(8px);
+}
+
+.dh-hero-slider-controls button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #202620;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.dh-hero-slider-controls button:hover,
+.dh-hero-slider-controls button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    background: #ff7200;
+    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dh-hero-visual .dh-hero-slide {
+        transition: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .dlf-box-login {
+        min-height: calc(100vh - 65px);
+        padding: 84px 16px 28px;
+    }
+
+    .dfl-options {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .dfl-options {
+        align-items: flex-start;
+    }
+}
+
+.dfm-food-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+}
+
+.dfm-food-image-link:focus-visible {
+    outline: 3px solid #ff7200;
+    outline-offset: -3px;
+}
+
+.dfd-page {
+    min-height: 100vh;
+    padding: 48px 5%;
+    background: #f5f6f8;
+}
+
+.dfd-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dfd-back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #30353a;
+    font-weight: 700;
+}
+
+.dfd-back-link:hover,
+.dfd-cart-link:hover {
+    color: #df5e00;
+}
+
+.dfd-product {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .09);
+}
+
+.dfd-image-wrap {
+    min-height: 480px;
+    background: #ececec;
+}
+
+.dfd-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    object-fit: cover;
+}
+
+.dfd-product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(28px, 5vw, 64px);
+}
+
+.dfd-eyebrow {
+    margin-bottom: 12px;
+    color: #ff7200;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.dfd-product-info h1 {
+    margin-bottom: 12px;
+    color: #20252a;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.dfd-product-info > p:not(.dfd-status) {
+    margin-bottom: 20px;
+    color: #666;
+    line-height: 1.7;
+}
+
+.dfd-price {
+    margin-bottom: 26px;
+    color: #ff7200;
+    font-size: 26px;
+}
+
+.dfd-quantity {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    color: #30353a;
+    font-weight: 700;
+}
+
+.dfd-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dfd-quantity-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d5d7da;
+    border-radius: 50%;
+    background: #fff;
+    color: #20252a;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.dfd-quantity-controls button:hover {
+    border-color: #ff7200;
+    color: #ff7200;
+}
+
+.dfd-add-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 24px;
+    background: #ff7200;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dfd-add-button:hover {
+    background: #df5e00;
+}
+
+.dfd-cart-link {
+    margin-top: 16px;
+    color: #30353a;
+    font-weight: 700;
+}
+
+.dfd-status {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #2f855a;
+    font-weight: 700;
+}
+
+.dfd-empty {
+    grid-column: 1 / -1;
+    padding: 48px;
+    text-align: center;
+}
+
+.dfd-empty p {
+    margin: 12px 0 22px;
+    color: #666;
+}
+
+@media (max-width: 700px) {
+    .dfd-page {
+        padding: 24px 5%;
+    }
+
+    .dfd-product {
+        grid-template-columns: 1fr;
+    }
+
+    .dfd-image-wrap,
+    .dfd-image-wrap img {
+        min-height: 0;
+        height: min(72vw, 420px);
+    }
+}
